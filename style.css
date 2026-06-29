@@ -1,0 +1,202 @@
+:root {
+    --primary-color: #4a2e2b; 
+    --secondary-color: #6a443f;
+    --light-bg: rgba(210, 193, 163, 0.94); 
+    --text-color: #261917;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #beac8b; 
+    color: var(--text-color);
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: var(--light-bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ctext x='15' y='40' fill='%234a2e2b' fill-opacity='0.09' font-size='28' font-weight='bold'%3Eܐ%3C/text%3E%3Ctext x='85' y='45' fill='%234a2e2b' fill-opacity='0.08' font-size='32'%3Eܒ%3C/text%3E%3Ctext x='45' y='95' fill='%234a2e2b' fill-opacity='0.07' font-size='30'%3Eܓ%3C/text%3E%3Ctext x='105' y='105' fill='%234a2e2b' fill-opacity='0.11' font-size='34'%3Eܕ%3C/text%3E%3Ctext x='15' y='125' fill='%234a2e2b' fill-opacity='0.09' font-size='26'%3Eܗ%3C/text%3E%3Ctext x='115' y='25' fill='%234a2e2b' fill-opacity='0.08' font-size='28'%3Eܚ%3C/text%3E%3C/svg%3E");
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #f4ece1; 
+    text-align: center;
+    padding: 2.5rem 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-bottom: 2px solid #5c3935;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--secondary-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: rgba(244, 236, 225, 0.75);
+    padding: 1.1rem 1.8rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    color: #f4ece1;
+    background-color: rgba(0,0,0,0.15);
+}
+
+.tab-btn.active {
+    color: #f4ece1;
+    background-color: var(--primary-color);
+    font-weight: bold;
+    border-bottom: 3px solid #beac8b;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+.tab-content {
+    display: none;
+    background: rgba(253, 250, 242, 0.96); 
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(42, 30, 28, 0.15);
+    border: 1px solid rgba(74, 46, 43, 0.15);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.hymn-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .hymn-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.image-panel {
+    text-align: center;
+}
+
+.image-panel img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    border: 1px solid #bcaf96;
+}
+
+.text-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-container {
+    margin-bottom: 1.5rem;
+    text-align: right;
+}
+
+.toggle-btn {
+    background-color: var(--secondary-color);
+    color: #f4ece1;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.lyrics-box {
+    background-color: #fcf9f2;
+    padding: 1.8rem;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 4px;
+    font-size: 1.15rem;
+    white-space: pre-line;
+    flex-grow: 1;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.alphabet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.8rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.alphabet-table th, .alphabet-table td {
+    border: 1px solid rgba(74, 46, 43, 0.18);
+    padding: 14px;
+    text-align: center;
+}
+
+.alphabet-table th {
+    background-color: var(--primary-color);
+    color: #f4ece1;
+}
+
+.alphabet-table tr:nth-child(even) {
+    background-color: rgba(210, 193, 163, 0.15);
+}
+
+.syriac-char {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+#map {
+    margin-top: 1.5rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 5rem;
+    color: #55413e;
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(74, 46, 43, 0.2);
+}

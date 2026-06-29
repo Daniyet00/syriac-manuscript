@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abun Dbashmayo - Syriac Language Project</title>
+    
+    <!-- LEAFLET MAP CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Dışarıdan Bağlanan CSS Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Arka plandaki Süryanice harf dokusu için konteyner -->
+    <div class="bg-overlay"></div>
+
+    <header>
+        <h1>Abun Dbashmayo</h1>
+        <p>An Academic Exploration of the Syriac Hymn & Heritage</p>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="openTab(event, 'hymn-tab')">The Hymn</button>
+        <button class="tab-btn" onclick="openTab(event, 'language-tab')">Syriac & Turoyo</button>
+        <button class="tab-btn" onclick="openTab(event, 'map-tab')">Geographic Map</button>
+        <button class="tab-btn" onclick="openTab(event, 'about-tab')">About Project</button>
+    </nav>
+
+    <main>
+        <!-- TAB 1: HYMN -->
+        <div id="hymn-tab" class="tab-content active">
+            <div class="hymn-container">
+                <div class="image-panel">
+                    <h2>Manuscript / Image</h2>
+                    <img src="manuscript.png" alt="Abun Dbashmayo Manuscript" onerror="this.src='https://via.placeholder.com/450x600?text=Place+Your+Manuscript+Image+(manuscript.png)+Here'">
+                </div>
+                <div class="text-panel">
+                    <div class="toggle-container">
+                        <button class="toggle-btn" id="translation-toggle">Switch to English Translation</button>
+                    </div>
+                    <h2 id="panel-title">Latin Transliteration</h2>
+                    <div id="lyrics-display" class="lyrics-box">
+                        <!-- JavaScript içeriği buraya basacak -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: FULL SYRIAC ALPHABET -->
+        <div id="language-tab" class="tab-content">
+            <h2>Syriac and Turoyo Languages</h2>
+            <p style="margin-top: 1rem;"><strong>Syriac</strong> is a dialect of Middle Aramaic that emerged in Edessa (modern-day Şanlıurfa) during the early centuries CE. It became the influential literary and liturgical language of Eastern Christianity. Today, it remains deeply rooted in the liturgy of various Syriac churches.</p>
+            <p style="margin-top: 1rem;"><strong>Turoyo</strong>, on the other hand, is a modern Neo-Aramaic language traditionally spoken in the Tur Abdin region in southeastern Turkey. While it is closely related to Classical Syriac, it functions as a spoken vernacular rather than a classical literary tongue, and it is currently classified as an endangered language.</p>
+            
+            <h3 style="margin-top: 2rem;">The Complete Syriac Alphabet (22 Letters)</h3>
+            <table class="alphabet-table">
+                <thead>
+                    <tr>
+                        <th>Syriac Character</th>
+                        <th>Letter Name</th>
+                        <th>Latin Transliteration / Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="syriac-char">ܐ</td><td>Olaf</td><td>' / a</td></tr>
+                    <tr><td class="syriac-char">ܒ</td><td>Beth</td><td>b / v</td></tr>
+                    <tr><td class="syriac-char">ܓ</td><td>Gomal</td><td>g / gh</td></tr>
+                    <tr><td class="syriac-char">ܕ</td><td>Dolath</td><td>d / dh</td></tr>
+                    <tr><td class="syriac-char">ܗ</td><td>He</td><td>h</td></tr>
+                    <tr><td class="syriac-char">ܘ</td><td>Waw</td><td>w / u / o</td></tr>
+                    <tr><td class="syriac-char">ܙ</td><td>Zayn</td><td>z</td></tr>
+                    <tr><td class="syriac-char">ܚ</td><td>Heth</td><td>h (guttural)</td></tr>
+                    <tr><td class="syriac-char">ܛ</td><td>Teth</td><td>t (emphatic)</td></tr>
+                    <tr><td class="syriac-char">ܝ</td><td>Yodh</td><td>y / i / e</td></tr>
+                    <tr><td class="syriac-char">ܟ</td><td>Kaph</td><td>k / kh</td></tr>
+                    <tr><td class="syriac-char">ܠ</td><td>Lomadh</td><td>l</td></tr>
+                    <tr><td class="syriac-char">ܡ</td><td>Mim</td><td>m</td></tr>
+                    <tr><td class="syriac-char">ܢ</td><td>Nun</td><td>n</td></tr>
+                    <tr><td class="syriac-char">ܣ</td><td>Semkath</td><td>s</td></tr>
+                    <tr><td class="syriac-char">ܥ</td><td>`E</td><td>` (guttural)</td></tr>
+                    <tr><td class="syriac-char">ܦ</td><td>Pe</td><td>p / ph (f)</td></tr>
+                    <tr><td class="syriac-char">ܨ</td><td>Sode</td><td>s (emphatic)</td></tr>
+                    <tr><td class="syriac-char">ܩ</td><td>Qoph</td><td>q</td></tr>
+                    <tr><td class="syriac-char">ܪ</td><td>Rish</td><td>r</td></tr>
+                    <tr><td class="syriac-char">ܫ</td><td>Shin</td><td>sh</td></tr>
+                    <tr><td class="syriac-char">ܬ</td><td>Taw</td><td>t / th</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 3: GEOGRAPHIC MAP -->
+        <div id="map-tab" class="tab-content">
+            <h2>Geographic Distribution of Syriac Speakers</h2>
+            <div class="stats-container" style="margin-top: 1rem; margin-bottom: 1.5rem; background: rgba(92, 61, 46, 0.05); padding: 1.5rem; border-radius: 6px; border-left: 4px solid var(--secondary-color);">
+                <p><strong>Demographic Overview:</strong></p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Approximately <strong>20,000 people</strong> still speak the language in its traditional homelands and local communities.</li>
+                    <li>Around <strong>5,000 speakers</strong> reside in Istanbul, forming an active urban community.</li>
+                    <li>Globally, there is a vast diaspora of approximately <strong>1.5 million people</strong> who speak or maintain the language, heavily concentrated across Europe, North America, and Australia.</li>
+                </ul>
+            </div>
+            
+            <div id="map" style="height: 500px; border-radius: 8px; border: 1px solid rgba(92, 61, 46, 0.2); box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></div>
+        </div>
+
+        <!-- TAB 4: ABOUT -->
+        <div id="about-tab" class="tab-content">
+            <h2>About the Project</h2>
+            <p style="margin-top: 1.5rem; font-size: 1.1rem; font-style: italic; line-height: 1.8;">
+                This project was designed by <strong>Daniyel Töre</strong> within the scope of the course <strong>"Digital Humanities and Data Sustainability"</strong> given by <strong>Dr. Christian Casey</strong> during the 2025-2026 summer period.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Syriac Digital Humanities Project</p>
+    </footer>
+
+    <!-- LEAFLET MAP JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Dışarıdan Bağlanan JavaScript Dosyası -->
+    <script src="script.js"></script>
+</body>
+</html>
